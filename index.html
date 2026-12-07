@@ -10,7 +10,25 @@
 <body>
     <header>
         <h1>Library</h1>
-        <button>Add Book</button>
+        <button command="show-modal" commandfor="addBook">Add Book</button>
+        <dialog id="addBook">
+            <form>
+                <div class="inputContainer">
+                    <label for="title">Title</label>
+                    <input type="text" id="title">
+                </div>
+                <div class="inputContainer">
+                    <label for="author">Author</label>
+                    <input type="text" id="author">
+                </div>
+                <div class="inputContainer">
+                    <label for="pages">Pages</label>
+                    <input type="number" id="pages">
+                </div>
+                <button>Submit</button>
+            </form>
+            <button commandfor="addBook" command="close">Close</button>
+        </dialog>
     </header>
 </body>
 </html>
