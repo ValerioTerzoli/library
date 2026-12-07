@@ -44,6 +44,16 @@ function createCard(book, parent) {
         readButton.classList.toggle("read");
     });
     card.appendChild(readButton);
+    card.dataset.id = book.id;
+    const deleteBtn = document.createElement("button");
+    deleteBtn.classList.add("delete");
+    deleteBtn.textContent = "X";
+    deleteBtn.addEventListener("click", () => {
+        libraryArr.splice(libraryArr.findIndex(book => card.dataset.id == book.id), 1);
+        document.getElementById("bookContainer").remove();
+        displayLibrary(libraryArr);
+    });
+    card.appendChild(deleteBtn);
     parent.appendChild(card);
 }
 
@@ -68,11 +78,11 @@ document.getElementById("submit").addEventListener("click", (e) => {
 
 
 addToLibrary("Fortnite", "Squibert", "67", false);
-addToLibrary("Fortnite", "Squibert", "67", false);
-addToLibrary("Fortnite", "Squibert", "67", false);
-addToLibrary("Fortnite", "Squibert", "67", false);
-addToLibrary("Fortnite", "Squibert", "67", false);
-addToLibrary("Fortnite", "Squibert", "67", false);
-addToLibrary("Fortnite", "Squibert", "67", false);
+addToLibrary("Fortnite", "Squibert", "68", false);
+addToLibrary("Fortnite", "Squibert", "69", false);
+addToLibrary("Fortnite", "Squibert", "70", false);
+addToLibrary("Fortnite", "Squibert", "71", false);
+addToLibrary("Fortnite", "Squibert", "72", false);
+addToLibrary("Fortnite", "Squibert", "73", false);
 
 displayLibrary(libraryArr);
