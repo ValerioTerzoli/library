@@ -55,3 +55,19 @@ h1, h2, h3, h4, h5, h6 {
 
 /*////////////////////////////////////////////////////////////////////////////////////////*/
 
+* {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+header {
+    position: sticky;
+    background-color: rgb(150, 75, 0);
+    padding: 20px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+}
+
+.read {
+    background-color: red;
+}
