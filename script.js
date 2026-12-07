@@ -8,6 +8,10 @@ function Book(title, author, pages, readStatus) {
     this.readStatus = readStatus;
 }
 
+Book.prototype.toggleReadStatus = function() {
+    this.readStatus = !this.readStatus;
+}
+
 function addToLibrary(title, author, pages, readStatus) {
     libraryArr.push(new Book(title, author, pages, readStatus));
 }
@@ -35,11 +39,13 @@ function createCard(book, parent) {
     readButton.addEventListener("click", () => {
         if(readButton.classList.contains("read")) {
             readButton.textContent = "Not yet read";
-            book.readStatus = false;
+            book.toggleReadStatus();
+            console.log(book.readStatus);
         }
         else {
             readButton.textContent = "Already read";
-            book.readStatus.true;
+            book.toggleReadStatus();
+            console.log(book.readStatus);
         }
         readButton.classList.toggle("read");
     });
