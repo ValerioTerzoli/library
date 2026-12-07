@@ -68,6 +68,11 @@ header {
     color: white;
 }
 
+.bookContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
 .read {
     background-color: red;
 }

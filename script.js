@@ -33,11 +33,13 @@ function createCard(book, parent) {
         readButton.textContent = "Not yet read";
     }
     readButton.addEventListener("click", () => {
-        if(readButton.classList.contains("true")) {
+        if(readButton.classList.contains("read")) {
             readButton.textContent = "Not yet read";
+            book.readStatus = false;
         }
         else {
-            readButton.textContent = "Alredy read";
+            readButton.textContent = "Already read";
+            book.readStatus.true;
         }
         readButton.classList.toggle("read");
     });
@@ -45,3 +47,15 @@ function createCard(book, parent) {
     parent.appendChild(card);
 }
 
+function displayLibrary(array) {
+    const container = document.createElement("div");
+    container.classList.add("bookContainer");
+    array.forEach(book => createCard(book, container));
+    document.body.appendChild(container);
+}
+
+addToLibrary("Fortnite", "Squibert", "67", false);
+addToLibrary("Fortnite", "Squibert", "67", false);
+addToLibrary("Fortnite", "Squibert", "67", false);
+addToLibrary("Fortnite", "Squibert", "67", false);
+displayLibrary(libraryArr);
