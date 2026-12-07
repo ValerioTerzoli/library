@@ -1,15 +1,15 @@
 const libraryArr = [];
 
-function Book(author, title, pages, readStatus) {
+function Book(title, author, pages, readStatus) {
     this.id = crypto.randomUUID();
-    this.author = author;
     this.title = title;
+    this.author = author;
     this.pages = pages;
     this.readStatus = readStatus;
 }
 
-function addToLibrary(author, title, pages, readStatus) {
-    libraryArr.push(new Book(author, title, pages, readStatus));
+function addToLibrary(title, author, pages, readStatus) {
+    libraryArr.push(new Book(title, author, pages, readStatus));
 }
 
 function createCard(book, parent) {
@@ -49,13 +49,30 @@ function createCard(book, parent) {
 
 function displayLibrary(array) {
     const container = document.createElement("div");
-    container.classList.add("bookContainer");
+    container.id = "bookContainer";
     array.forEach(book => createCard(book, container));
     document.body.appendChild(container);
 }
+
+document.getElementById("submit").addEventListener("click", (e) => {
+    e.preventDefault();
+    if(document.querySelector("form").checkValidity()) {
+        addToLibrary(document.getElementById("title").value, document.getElementById("author").value, document.getElementById("pages").value, false);
+        document.getElementById("bookContainer").remove();
+        displayLibrary(libraryArr);
+        document.getElementById("addBook").close();
+    }
+});
+
+
+
 
 addToLibrary("Fortnite", "Squibert", "67", false);
 addToLibrary("Fortnite", "Squibert", "67", false);
 addToLibrary("Fortnite", "Squibert", "67", false);
 addToLibrary("Fortnite", "Squibert", "67", false);
+addToLibrary("Fortnite", "Squibert", "67", false);
+addToLibrary("Fortnite", "Squibert", "67", false);
+addToLibrary("Fortnite", "Squibert", "67", false);
+
 displayLibrary(libraryArr);
