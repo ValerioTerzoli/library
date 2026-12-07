@@ -59,18 +59,56 @@ h1, h2, h3, h4, h5, h6 {
     font-family: 'Times New Roman', Times, serif;
 }
 
+body {
+    background-color: rgb(238, 150, 62);
+}
+
 header {
+    display: flex;
+    justify-content: space-between;
     position: sticky;
     background-color: rgb(150, 75, 0);
     padding: 20px;
+}
+
+header > h1 {
     font-size: 3rem;
     font-weight: bold;
     color: white;
 }
 
+header > button {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    background-color: rgb(194, 102, 11);
+    padding: 10px;
+    border: 2px solid rgb(112, 60, 8);
+    border-radius: 10px;
+}
+
 .bookContainer {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(auto-fit, 1fr);
+    padding: 20px;
+    gap: 20px;
+    font-size: 2rem;
+}
+
+.card {
+    background-color: rgb(4, 88, 4);
+    border: 3px solid rgb(0, 155, 0);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: rgba(0, 255, 0, 0.459) 10px 10px;
+}
+
+.card > button {
+    border: 0;
+    border-radius: 15px;
+    padding: 5px;
+    box-shadow: rgba(0, 0, 0, 0.411) 3px 3px;
 }
 
 .read {
